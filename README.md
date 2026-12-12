@@ -18,15 +18,30 @@ It replaces the built-in dictation on the Globe key.
 
 1. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 2. Save it: `echo YOUR_KEY > ~/.gemini_key && chmod 600 ~/.gemini_key`
-3. Run `./install.sh`. This needs Rust and a code-signing identity (`SIGN_ID=- ./install.sh` for an ad-hoc signature).
+3. Install the app, from a release or from source (see below).
 4. Allow the three permissions for GeminiDictate: Microphone, Input Monitoring, Accessibility.
 5. Set System Settings > Keyboard > "Press 🌐 key to" to "Do Nothing".
 
-The installer puts `GeminiDictate.app` in `~/Applications` and starts it at every login.
-If the key does nothing after you grant Input Monitoring, run `./install.sh` again to restart the app.
+If the key does nothing after you grant Input Monitoring, quit and start the app again.
+
+### From a release
+
+1. Download `GeminiDictate-<version>-macos-universal.zip` from [Releases](../../releases) and unzip it.
+2. Move `GeminiDictate.app` to your Applications folder and open it. It has no window and no Dock icon.
+3. To start it at login, add it in System Settings > General > Login Items.
+
+The release app is signed but not notarized yet. On first open, macOS may block it:
+allow it in System Settings > Privacy & Security > "Open Anyway".
+
+### From source
+
+Run `./install.sh`. This needs Rust and a code-signing identity (`SIGN_ID=- ./install.sh` for an ad-hoc signature).
+The installer puts `GeminiDictate.app` in `~/Applications`, starts it at every login, and restarts it if it stops.
 
 `./install.sh uninstall` stops and removes it. The log is `~/Library/Logs/gemini-dictate.log`.
 It stores timings and character counts, not your words.
+
+`./release.sh` builds a universal app and publishes it as a GitHub release.
 
 ## Options
 
