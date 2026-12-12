@@ -155,10 +155,13 @@ fn run_key_listener(hold: HoldKey, events: UnboundedSender<KeyEvent>) -> ! {
     let _ = TAP.set(Tap { hold, events, port: AtomicPtr::new(std::ptr::null_mut()) });
     let mask = 1u64 << EVENT_KEY_DOWN | 1 << EVENT_KEY_UP | 1 << EVENT_FLAGS_CHANGED;
     unsafe {
-        if !CGPreflightListenEventAccess() {
+        let (listen, post) = (CGPreflightListenEventAccess(), CGPreflightPostEventAccess());
+        println!("permissions: Input Monitoring {}, Accessibility {}",
+                 if listen { "granted" } else { "MISSING" }, if post { "granted" } else { "MISSING" });
+        if !listen {
             CGRequestListenEventAccess();
         }
-        if !CGPreflightPostEventAccess() {
+        if !post {
             CGRequestPostEventAccess();
         }
         let mut told = false;
