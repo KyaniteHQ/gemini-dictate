@@ -1,4 +1,9 @@
-![gemini-dictate](banner.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+  <img alt="gemini-dictate by KyaniteLabs. Hold a key, speak, and it types." src=".github/banner-light.png">
+</picture>
+
+# gemini-dictate
 
 Push-to-talk dictation for macOS with Gemini Transcribe Live (`gemini-transcribe-live-1`).
 It replaces the built-in dictation on the Globe key.

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Source of the README banners. Render at 1280x320, scale 2:
+     chrome --headless --screenshot=banner-dark.png --window-size=1280,320 \
+       --force-device-scale-factor=2 --hide-scrollbars "banner.html?dark"
+     and the same with "?light". -->
+<meta charset="utf-8">
+<style>
+  :root { --ink:#f8fafc; --ink-2:#a3a3a8; --ink-3:#8a8a94; --line:rgba(255,255,255,.12);
+          --pill:rgba(39,40,46,.55); --accent:#86a8ff; --dot:#2f6bff; --shadow:none;
+          --bg: radial-gradient(60% 120% at 0% 0%, #13307a 0%, rgba(19,48,122,0) 60%),
+                radial-gradient(40% 80% at 100% 100%, #0f2147 0%, rgba(15,33,71,0) 70%), #0a0c12; }
+  .light { --ink:#111113; --ink-2:#4b4b55; --ink-3:#6b6b76; --line:rgba(255,255,255,.9);
+          --pill:rgba(255,255,255,.72); --accent:#1d4ed8; --dot:#2f6bff;
+          --shadow:0 6px 24px rgba(40,50,90,.10);
+          --bg: radial-gradient(55% 120% at 0% 0%, #dde2ff 0%, rgba(221,226,255,0) 65%),
+                radial-gradient(45% 90% at 100% 100%, #f6e9dc 0%, rgba(246,233,220,0) 70%),
+                radial-gradient(30% 60% at 100% 0%, #e8e4fb 0%, rgba(232,228,251,0) 70%), #f4f4f6; }
+  html, body { margin:0; }
+  body { width:1280px; height:320px; overflow:hidden; background:var(--bg); color:var(--ink);
+         font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; position:relative;
+         -webkit-font-smoothing:antialiased; }
+  .mono { font-family:"SF Mono", ui-monospace, Menlo, monospace; }
+  .brand { position:absolute; left:64px; top:76px; display:flex; align-items:center; height:24px; }
+  .brand svg { width:22px; height:22px; margin-right:12px; }
+  .brand b { font-size:18.5px; font-weight:700; letter-spacing:-.02em; }
+  .brand i { width:1px; height:15px; background:var(--ink-3); opacity:.6; margin:0 15px 0 22px; }
+  .brand span { font-size:13px; letter-spacing:.22em; color:var(--ink-3); }
+  h1 { position:absolute; left:63px; top:118px; margin:0; font-size:77px; line-height:1;
+       font-weight:700; letter-spacing:-.045em; }
+  p { position:absolute; left:66px; top:206px; margin:0; font-size:25.5px; letter-spacing:-.015em;
+      color:var(--ink-2); }
+  p em { color:var(--ink); }
+  .pill { position:absolute; left:854px; width:360px; height:58px; border-radius:30px;
+          border:1px solid var(--line); background:var(--pill); box-shadow:var(--shadow);
+          display:flex; align-items:center; box-sizing:border-box; padding:0 24px 0 23px; }
+  .dot { width:11px; height:11px; border-radius:50%; background:var(--ink-3); margin-right:10px; flex:none; }
+  .on .dot { background:var(--dot); box-shadow:0 0 0 3px color-mix(in srgb, var(--dot) 28%, transparent); }
+  .label { font-size:13px; letter-spacing:.22em; color:var(--ink-3); }
+  .value { margin-left:auto; font-size:19.5px; letter-spacing:-.01em; display:flex; align-items:center; }
+  .wave { fill:var(--accent); display:block; }
+  .caret { width:2px; height:22px; background:var(--accent); margin-left:3px; }
+</style>
+<body>
+  <div class="brand">
+    <svg viewBox="-1 -1 102 102"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+      <path fill="url(#g)" d="M55.657 5.594L94.336 44.272Q99.992 49.929 94.336 55.586L55.657 94.265Q50 99.922 44.343 94.265L5.664 55.586Q.008 49.929 5.664 44.272L44.343 5.594Q50-.063 55.657 5.594Z"/></svg>
+    <b>KyaniteLabs</b><i></i><span class="mono">OPEN SOURCE</span>
+  </div>
+  <h1>gemini-dictate</h1>
+  <p>Hold a key, speak, and it <em>types</em>.</p>
+  <div class="pill on" style="top:102px">
+    <div class="dot"></div><div class="label mono">VOICE</div>
+    <div class="value"><svg class="wave" width="184" height="36" viewBox="0 0 184 36"><rect x="0.0" y="15.8" width="2.6" height="4.4" rx="1.3"/><rect x="5.4" y="15.6" width="2.6" height="4.8" rx="1.3"/><rect x="10.8" y="14.9" width="2.6" height="6.2" rx="1.3"/><rect x="16.2" y="14.5" width="2.6" height="7.0" rx="1.3"/><rect x="21.6" y="12.5" width="2.6" height="10.9" rx="1.3"/><rect x="27.0" y="11.1" width="2.6" height="13.7" rx="1.3"/><rect x="32.4" y="10.5" width="2.6" height="15.1" rx="1.3"/><rect x="37.8" y="6.4" width="2.6" height="23.2" rx="1.3"/><rect x="43.2" y="7.9" width="2.6" height="20.2" rx="1.3"/><rect x="48.6" y="4.8" width="2.6" height="26.4" rx="1.3"/><rect x="54.0" y="7.7" width="2.6" height="20.6" rx="1.3"/><rect x="59.4" y="8.7" width="2.6" height="18.5" rx="1.3"/><rect x="64.8" y="8.9" width="2.6" height="18.3" rx="1.3"/><rect x="70.2" y="9.7" width="2.6" height="16.6" rx="1.3"/><rect x="75.6" y="13.4" width="2.6" height="9.3" rx="1.3"/><rect x="81.0" y="14.4" width="2.6" height="7.3" rx="1.3"/><rect x="86.4" y="14.9" width="2.6" height="6.2" rx="1.3"/><rect x="91.8" y="14.2" width="2.6" height="7.5" rx="1.3"/><rect x="97.2" y="13.6" width="2.6" height="8.9" rx="1.3"/><rect x="102.6" y="12.6" width="2.6" height="10.8" rx="1.3"/><rect x="108.0" y="9.3" width="2.6" height="17.3" rx="1.3"/><rect x="113.4" y="10.9" width="2.6" height="14.2" rx="1.3"/><rect x="118.8" y="5.8" width="2.6" height="24.3" rx="1.3"/><rect x="124.2" y="7.7" width="2.6" height="20.7" rx="1.3"/><rect x="129.6" y="8.2" width="2.6" height="19.7" rx="1.3"/><rect x="135.0" y="8.6" width="2.6" height="18.8" rx="1.3"/><rect x="140.4" y="8.5" width="2.6" height="19.0" rx="1.3"/><rect x="145.8" y="7.8" width="2.6" height="20.3" rx="1.3"/><rect x="151.2" y="11.8" width="2.6" height="12.5" rx="1.3"/><rect x="156.6" y="12.2" width="2.6" height="11.6" rx="1.3"/><rect x="162.0" y="13.5" width="2.6" height="9.1" rx="1.3"/><rect x="167.4" y="14.7" width="2.6" height="6.6" rx="1.3"/><rect x="172.8" y="15.2" width="2.6" height="5.6" rx="1.3"/><rect x="178.2" y="15.7" width="2.6" height="4.6" rx="1.3"/></svg></div>
+  </div>
+  <div class="pill" style="top:170px">
+    <div class="dot"></div><div class="label mono">TEXT</div>
+    <div class="value">Send it by Friday.<div class="caret"></div></div>
+  </div>
+  <script>if (location.search === "?light") document.documentElement.classList.add("light")</script>
+</body>
