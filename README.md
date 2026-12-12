@@ -59,4 +59,3 @@ gemini-dictate --file clip.pcm      # transcribe a 16 kHz s16le mono PCM file an
 - Smart mode removes filler words and resolves self-corrections. It also invents text when it hears
   no speech, so the app ignores a final transcript that has no partial transcript before it.
 - A session ends after 9.5 minutes, because the API closes it at 10 minutes.
-- `dictate.py` and `bench.py` are the original Python prototype and a timing tool.
