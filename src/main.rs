@@ -416,7 +416,18 @@ async fn transcribe(
             }
         }
     }
-    let text = if finals.trim().is_empty() { interim.trim() } else { finals.trim() };
+    let (finals, interim) = (finals.trim(), interim.trim());
+    let length = |text: &str| text.chars().count();
+    let text = if interim.is_empty() {
+        // No partial transcript means no speech was heard.
+        // Smart mode still returns a final then, with text that nobody said.
+        ""
+    } else if finals.is_empty() || length(finals) > length(interim) * 3 / 2 + 20 {
+        // A final that is much longer than the spoken words is invented too.
+        interim
+    } else {
+        finals
+    };
     let delay_ms = released.map_or(0.0, |at| at.elapsed().as_secs_f64() * 1000.0);
     Ok((text.to_string(), delay_ms))
 }
