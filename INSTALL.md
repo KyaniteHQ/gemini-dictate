@@ -134,7 +134,7 @@ tail -3 ~/Library/Logs/gemini-dictate.log
 | No `listening...` line | Key events do not arrive. | Run the restart command of step 6. Check Input Monitoring. |
 | `no speech heard` every time | The app hears silence. | Ask the user to turn on GeminiDictate in Privacy & Security > Microphone. |
 | `<N> ms after release` but no text appears | The app cannot type. | Ask the user to turn on GeminiDictate in Privacy & Security > Accessibility. |
-| `error: ...` with `API key` or `403` | The key is wrong. | Go back to step 2. |
+| `error: ...` with `API key not valid` | The key is wrong. | Go back to step 2. |
 | `cancelled` | The hold was shorter than 0.3 s, or another key was pressed. | Ask the user to hold the key longer. |
 
 The log stores timings and character counts. It never stores the spoken words.
