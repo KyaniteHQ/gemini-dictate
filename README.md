@@ -24,6 +24,17 @@ It replaces the built-in dictation on the Globe key.
 
 If the key does nothing after you grant Input Monitoring, quit and start the app again.
 
+### With an AI agent
+
+Give your coding agent this prompt:
+
+```
+Clone github.com/KyaniteHQ/gemini-dictate and follow INSTALL.md to install it on this Mac.
+```
+
+[INSTALL.md](INSTALL.md) has exact steps, checks and a troubleshooting table.
+The agent does everything except the API key and the three permission switches. It asks you for those.
+
 ### From a release
 
 1. Download `GeminiDictate-<version>-macos-universal.zip` from [Releases](../../releases) and unzip it.

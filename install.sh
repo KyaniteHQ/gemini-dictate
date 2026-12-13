@@ -1,6 +1,7 @@
 #!/bin/sh
 # Build the app, sign it, and start it now and at every login.
-#   ./install.sh              install or update
+#   ./install.sh              build from source, then install or update
+#   PREBUILT_APP=path/to/GeminiDictate.app ./install.sh    install an app from a release, no Rust needed
 #   ./install.sh uninstall    stop and remove
 set -eu
 cd "$(dirname "$0")"
@@ -16,9 +17,15 @@ if [ "${1:-}" = uninstall ]; then
     exit 0
 fi
 
-cargo build --release
-mkdir -p "$(dirname "$AGENT")"
-./make-app.sh "$APP" target/release/gemini-dictate
+mkdir -p "$(dirname "$AGENT")" "$(dirname "$APP")"
+if [ -n "${PREBUILT_APP:-}" ]; then
+    # Install an app from a release. It keeps its own signature.
+    rm -rf "$APP"
+    ditto "$PREBUILT_APP" "$APP"
+else
+    cargo build --release
+    ./make-app.sh "$APP" target/release/gemini-dictate
+fi
 
 cat > "$AGENT" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
